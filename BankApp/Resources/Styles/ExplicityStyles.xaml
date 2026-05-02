@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+    x:Class="BankApp.Resources.Styles.ExplicityStyles"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Style x:Key="PrimaryText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansBold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor">
+            <AppThemeBinding Dark="#FFFFFF" Light="#000000" />
+        </Setter>
+        <Setter Property="TextTransform" Value="Uppercase" />
+    </Style>
+
+    <Style x:Key="SecondaryText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansLight" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="#A0A0A0" />
+    </Style>
+    <Style x:Key="TertiaryText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="#404040" />
+    </Style>
+
+    <Style x:Key="HeadingText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansBold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="#000000" />
+    </Style>
+    <Style x:Key="DetailText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="#000000" />
+    </Style>
+    <Style x:Key="DurationText" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansLight" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="TextColor" Value="Black" />
+    </Style>
+
+    <!--  FILLED BLUE BUTTON  -->
+    <Style x:Key="FilledButtonStyle" TargetType="Button">
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="BackgroundColor" Value="#003C71" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <!--  OUTLINED BLUE BUTTON  -->
+    <Style x:Key="OutlinedButtonStyle" TargetType="Button">
+        <Setter Property="TextColor" Value="#003C71" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="#003C71" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <!--  OUTLINED BLUE IMAGE BUTTON  -->
+    <Style x:Key="OutlinedImageButtonStyle" TargetType="ImageButton">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="#003C71" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+
+    <Style x:Key="HeadingBase" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+    </Style>
+
+    <Style
+        x:Key="HeadingText01"
+        BasedOn="{StaticResource HeadingBase}"
+        TargetType="Label">
+        <Setter Property="TextColor" Value="Black" />
+    </Style>
+
+    <Style
+        x:Key="HeadingText02"
+        BasedOn="{StaticResource HeadingBase}"
+        TargetType="Label">
+        <Setter Property="TextColor" Value="#FF5524" />
+    </Style>
+
+    <Style x:Key="BorderStyle" TargetType="Border">
+        <Setter Property="Stroke" Value="Black" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 5" />
+        <Setter Property="StrokeThickness" Value="1" />
+    </Style>
+
+    <Style x:Key="ButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="#FF5524" />
+        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <Style x:Key="EntryStyle" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style x:Key="BorderDotStyle" TargetType="Border">
+        <Setter Property="Stroke" Value="Black" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeDashArray" Value="3,3" />
+    </Style>
+
+    <Style x:Key="SuccessText" TargetType="Label">
+        <Setter Property="TextColor" Value="#1BAB42" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+    </Style>
+
+    <Style x:Key="ToleranceText" TargetType="Label">
+        <Setter Property="TextColor" Value="#000000" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+    </Style>
+
+
+    <Style x:Key="ToleranceMinutesText" TargetType="Label">
+        <Setter Property="TextColor" Value="#FF5524" />
+        <Setter Property="FontSize" Value="48" />
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+    </Style>
+
+</ResourceDictionary>

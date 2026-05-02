@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    xmlns:behavior="clr-namespace:BankApp.Utils.Behaviors"
+    xmlns:converter="clr-namespace:BankApp.Utils.Converters"
+    xmlns:fa="clr-namespace:UraniumUI.Icons.FontAwesome;assembly=UraniumUI.Icons.FontAwesome"
+    xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels;assembly=BankApp.Core"
+    Title=""
+    x:DataType="vm:LoginViewModel"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False">
+
+    <Pages:BasePage.Resources>
+        <converter:StringToDecimalConverter x:Key="StringToDecimalConverter" />
+        <converter:CpfCnpjMaskConverter x:Key="CpfCnpjMaskConverter" />
+    </Pages:BasePage.Resources>
+    <!--  x:DataType, Permite pré visualizar atributos do viewmodel direto no xaml, com a ajuda do intelisense  -->
+
+    <Grid Padding="50" RowDefinitions="Auto">
+        <VerticalStackLayout Spacing="5">
+
+            <Image
+                Margin="30"
+                Source="logo_bank.png"
+                WidthRequest="200" />
+
+            <!--<material:TextField
+                Title="CPF"
+                AccentColor="#003C71"
+                HorizontalOptions="Fill"
+                Icon="{FontImageSource Glyph={x:Static fa:Solid.Anchor}}"
+                Keyboard="Numeric"
+                MaxLength="14"
+                Text="{Binding Cpf, Converter={StaticResource CpfCnpjMaskConverter}, Mode=TwoWay}">
+                <material:TextField.EntryBehaviors>
+            -->
+            <!--<toolkit:MaskedBehavior Mask="XXX.XXX.XXX-XX" />-->
+            <!--
+                    <behavior:CpfFormatterBehavior />
+                </material:TextField.EntryBehaviors>
+            </material:TextField>
+
+            <material:TextField
+                Title="Valor"
+                AccentColor="#003C71"
+                HorizontalOptions="Fill"
+                Keyboard="Numeric"
+                Text="{Binding Valor, Mode=TwoWay}">
+                <material:TextField.EntryBehaviors>
+                    <behavior:CurrencyFormatterBehavior />
+                </material:TextField.EntryBehaviors>
+            </material:TextField>
+
+            <material:TextField
+                MaxLength="10"
+                Keyboard="Numeric"
+                Title="Conta"
+                AccentColor="#003C71"
+                HorizontalOptions="Fill"
+                Icon="{FontImageSource Glyph={x:Static fa:Solid.UserSecret}}"
+                Text="{Binding Conta}" />
+
+            <material:TextField
+                IsPassword="True"
+                MaxLength="6"
+                Keyboard="Numeric"
+                Title="Senha"
+                AccentColor="#003C71"
+                HorizontalOptions="Fill"
+                Icon="{FontImageSource Glyph={x:Static fa:Solid.UserSecret}}"
+                Text="{Binding Senha}" />-->
+
+            <Entry
+                HorizontalOptions="Fill"
+                Keyboard="Numeric"
+                MaxLength="14"
+                Placeholder="Digite o CPF"
+                Style="{StaticResource EntryStyle}"
+                Text="{Binding Cpf}">
+                <Entry.Behaviors>
+                    <behavior:CpfFormatterBehavior />
+                </Entry.Behaviors>
+            </Entry>
+
+            <Entry
+                HorizontalOptions="Fill"
+                MaxLength="18"
+                Placeholder="Digite o valor"
+                Style="{StaticResource EntryStyle}"
+                Text="{Binding Valor}">
+                <Entry.Behaviors>
+                    <behavior:CurrencyFormatterBehavior />
+                </Entry.Behaviors>
+            </Entry>
+
+            <Entry
+                HorizontalOptions="Fill"
+                MaxLength="10"
+                Placeholder="Digite a Conta"
+                Style="{StaticResource EntryStyle}"
+                Text="{Binding Conta}">
+                <Entry.Behaviors>
+                    <behavior:NumericValidationBehavior />
+                </Entry.Behaviors>
+            </Entry>
+
+            <Entry
+                HorizontalOptions="Fill"
+                IsPassword="True"
+                Keyboard="Numeric"
+                MaxLength="6"
+                Placeholder="Digite a Senha"
+                Style="{StaticResource EntryStyle}"
+                Text="{Binding Senha}" />
+
+
+            <!--<Button
+                Margin="0,20"
+                Command="{Binding LoginCommand}"
+                Style="{StaticResource FilledButtonStyle}"
+                Text="Entrar" />-->
+
+            <!--<Button Command="{Binding LoginCommand}" Style="{StaticResource FilledButtonStyle}" Text="Entrar" Margin="0, 20"/>-->
+
+            <Button
+                Margin="0,20"
+                Command="{Binding LoginCommand}"
+                StyleClass="FilledButton"
+                Text="Entrar" />
+
+            <ImageButton
+                BorderWidth="0"
+                Clicked="ClickedBiometricLogin"
+                HeightRequest="100"
+                Source="impressao_digital.png"
+                Style="{StaticResource OutlinedImageButtonStyle}"
+                WidthRequest="100" />
+
+        </VerticalStackLayout>
+        <!--<ActivityIndicator
+            HeightRequest="200"
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsVisible}"
+            VerticalOptions="Center"
+            WidthRequest="200"
+            Color="#003C71" />-->
+    </Grid>
+</Pages:BasePage>

@@ -1,0 +1,291 @@
+<Shell
+    x:Class="BankApp.Views.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:page="clr-namespace:BankApp.Views"
+    xmlns:pix="clr-namespace:BankApp.Views.Pix"
+    xmlns:pixKey="clr-namespace:BankApp.Views.Pix.Key"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels;assembly=BankApp.Core"
+    x:Name="thisShell"
+    Title="BankApp"
+    x:DataType="vm:AppShellViewModel"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource Surface},
+                                            Dark={StaticResource SurfaceDark}}"
+    FlyoutWidth="200"
+    Shell.FlyoutBehavior="{OnIdiom Desktop=Locked,
+                                   Default=Flyout}"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light=#EEEEEE,
+                                                  Dark=Black}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light=Black,
+                                             Dark=White}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light=Black,
+                                                  Dark=#CCC}"
+    Shell.TitleColor="{AppThemeBinding Light={StaticResource Tertiary},
+                                       Dark=White}">
+
+    <!--<Shell.BindingContext>
+        <vm:LoginViewModel x:Name="vm" />
+    </Shell.BindingContext>-->
+
+    <Shell.Resources>
+        <Style
+            ApplyToDerivedTypes="True"
+            CanCascade="True"
+            TargetType="HorizontalStackLayout">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#30000000, Dark=#30ffffff}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </Shell.Resources>
+
+
+    <Shell.FlyoutHeader>
+        <StackLayout x:Name="FlyoutHeaderStack" Padding="10">
+            <!--<StackLayout.Margin>
+                <OnPlatform x:TypeArguments="Thickness">
+                    <On Platform="iOS" Value="0,0,0,50" />
+                    <On Platform="Android" Value="0" />
+                </OnPlatform>
+            </StackLayout.Margin>-->
+            <Image HeightRequest="30" Source="logo_bank.png" />
+            <Label
+                FontSize="14"
+                HorizontalOptions="Center"
+                Text="{Binding UserName}" />
+            <Label
+                FontSize="12"
+                HorizontalOptions="Center"
+                Text="{Binding UserBalance}"
+                TextColor="Green" />
+        </StackLayout>
+    </Shell.FlyoutHeader>
+
+    <!--<Shell.FlyoutContent>
+        <Grid RowDefinitions="Auto,*">
+
+            <Grid.BindingContext>
+                <local:AppShellContentViewModel CurrentShell="{x:Reference thisShell}" />
+            </Grid.BindingContext>
+            <VerticalStackLayout>
+                <VerticalStackLayout
+                Margin="8,8,8,0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource OnSurfaceDark},
+                                                  Dark={StaticResource OnSurface}}"
+                StyleClass="Elevation1">
+
+            <plain:EntryView
+                    Margin="{OnPlatform Default=0,
+                                        Android='8,0',
+                                        iOS='8',
+                                        MacCatalyst='8'}"
+                    ClearButtonVisibility="WhileEditing"
+                    Placeholder="Search"
+                    PlaceholderColor="{AppThemeBinding Light={StaticResource OnSurface},
+                                                       Dark={StaticResource OnSurfaceDark}}"
+                    Text="{Binding SearchText}" />
+
+                </VerticalStackLayout>
+                <BoxView StyleClass="Divider" />
+            </VerticalStackLayout>
+            <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Items}"
+            SelectedItem="{Binding SelectedItem}"
+            SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Padding="20,12" Spacing="12">
+                            <Image Source="{Binding Icon}" WidthRequest="20" />
+                            <Label Text="{Binding Title}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Shell.FlyoutContent>-->
+
+    <!--  BEGIN AUTH  -->
+    <ShellItem Route="auth" Shell.TabBarIsVisible="False">
+        <ShellContent
+            Title="LoginPage"
+            ContentTemplate="{DataTemplate page:LoginPage}"
+            Route="login" />
+
+        <!--<ShellContent
+            Title="TokenPage"
+            ContentTemplate="{DataTemplate page:TokenPage}"
+            Route="login/token" />-->
+    </ShellItem>
+    <!--  END AUTH  -->
+
+    <!--  BEGIN FLYOUT  -->
+    <FlyoutItem Title="Inicio" Icon="logo_bank.png">
+        <ShellContent
+            Title="Início"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="main" />
+    </FlyoutItem>
+
+    <!--  PIX AREA  -->
+    <FlyoutItem
+        Title="Pix"
+        Icon="logo_bank.png"
+        Route="pix">
+
+        <Tab Title="Pix" Route="pix-tab">
+
+            <ShellContent
+                Title="Extrato"
+                ContentTemplate="{DataTemplate pix:PixExtractTabPage}"
+                Route="pix-extract" />
+
+            <ShellContent
+                Title="Cancelamento"
+                ContentTemplate="{DataTemplate page:MainPage}"
+                Route="pix-cancel" />
+
+            <ShellContent
+                Title="Transferências"
+                ContentTemplate="{DataTemplate page:MainPage}"
+                Route="pix-transfer" />
+
+            <ShellContent
+                Title="Minhas chaves"
+                ContentTemplate="{DataTemplate pix:PixKeyTabPage}"
+                Route="pix-key" />
+
+        </Tab>
+
+        <!--  PIX AREA ROUTES WITHOUT FLYOUT DEPENDENCY  -->
+        <!--
+        <ShellSection Route="pix-key-register">
+            <ShellContent ContentTemplate="{DataTemplate pixKey:PixKeyRegisterPage}" Route="pix-key-register" />
+        </ShellSection>
+
+        <ShellSection Route="pix-key-detail">
+            <ShellContent ContentTemplate="{DataTemplate page:MainPage}" Route="ListarChavesPage" />
+        </ShellSection>-->
+
+    </FlyoutItem>
+    <!--  PIX AREA END  -->
+
+    <FlyoutItem Title="Limites" Icon="logo_bank.png">
+        <ShellContent
+            Title="Limites"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="limite" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Pagamentos" Icon="logo_bank.png">
+        <ShellContent
+            Title="Pagamentos"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="pagamento" />
+    </FlyoutItem>
+
+    <!--  TRANSFERÊNCIA AREA  -->
+    <FlyoutItem Title="Transferência" Icon="logo_bank.png">
+        <ShellContent
+            Title="Transferência"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="transferencia" />
+
+        <!--  TRANSFERÊNCIA AREA ROUTES WITHOUT FLYOUT DEPENDENCY  -->
+        <!--<ShellContent ContentTemplate="{DataTemplate page:MainPage}" Route="TransferenciaRota1Page" />
+        <ShellContent ContentTemplate="{DataTemplate page:MainPage}" Route="TransferenciaRota2Page" />-->
+    </FlyoutItem>
+    <!--  TRANSFERÊNCIA AREA END  -->
+
+    <FlyoutItem Title="DDA" Icon="logo_bank.png">
+        <ShellContent
+            Title="DDA"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="DdaPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Comprovantes" Icon="logo_bank.png">
+        <ShellContent
+            Title="Comprovantes"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="ComprovantesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Extrato" Icon="logo_bank.png">
+        <ShellContent
+            Title="Extrato"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="ExtratoPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Favorecidos" Icon="logo_bank.png">
+        <ShellContent
+            Title="Favorecidos"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="FavorecidosPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Consulta / Cancelamentos" Icon="logo_bank.png">
+        <ShellContent
+            Title="Consulta / Cancelamentos"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="ConsultaCancelamentosPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Investimentos" Icon="logo_bank.png">
+        <ShellContent
+            Title="Investimentos"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="InvestimentosPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Limites" Icon="logo_bank.png">
+        <ShellContent
+            Title="Limites"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="LimitesPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Dispositivos" Icon="logo_bank.png">
+        <ShellContent
+            Title="Dispositivos"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="DispositivosPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ajustes" Icon="logo_bank.png">
+        <ShellContent
+            Title="Ajustes"
+            ContentTemplate="{DataTemplate page:MainPage}"
+            Route="AjustesPage" />
+    </FlyoutItem>
+
+    <!--  END FLYOUT  -->
+
+    <MenuItem
+        IconImageSource="logo_bank.png"
+        Shell.NavBarIsVisible="False"
+        Text="Sobre" />
+    <MenuItem
+        Command="{Binding LogoutCommand}"
+        IconImageSource="logo_bank.png"
+        Shell.NavBarIsVisible="False"
+        Text="Sair" />
+
+    <!--  Rodapé  -->
+    <Shell.FlyoutFooter>
+        <Label
+            Padding="20"
+            FontSize="12"
+            Text="Versão 1.0.0" />
+    </Shell.FlyoutFooter>
+
+</Shell>

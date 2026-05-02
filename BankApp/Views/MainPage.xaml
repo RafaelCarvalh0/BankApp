@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:AutbankModel="clr-namespace:BankApp.Core.Models.Autbank;assembly=BankApp.Core"
+    xmlns:GatewayModel="clr-namespace:BankApp.Core.Models.Gateway;assembly=BankApp.Core"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels;assembly=BankApp.Core"
+    Title="Início"
+    x:DataType="vm:MainViewModel"
+    Shell.PresentationMode="ModalAnimated"
+    Shell.TabBarIsVisible="False">
+
+    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+
+    <!--<Pages:BasePage.Resources>
+        <Style TargetType="Grid">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </Pages:BasePage.Resources>-->
+
+    <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}">
+
+        <ScrollView>
+            <Grid Padding="0,0,0,0" RowDefinitions="50, Auto, Auto, Auto, Auto, Auto, Auto">
+
+                <Label
+                    Grid.Row="0"
+                    HorizontalOptions="Center"
+                    Text="Página de movimentações, lançamentos e investimentos!"
+                    VerticalOptions="Center" />
+
+                <Border
+                    Grid.Row="1"
+                    Margin="20"
+                    Padding="20,0"
+                    Stroke="#10003C71"
+                    StrokeShape="RoundRectangle 5">
+                    <CollectionView
+                        Grid.Row="1"
+                        EmptyView="Nenhum dispositivo encontrado!"
+                        ItemsSource="{Binding DeviceList}"
+                        SelectionChangedCommand="{Binding GoToDevicesPageCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        SelectionMode="Single">
+                        <CollectionView.Header>
+                            <Label
+                                FontSize="Large"
+                                Text="Dispositivos cadastrados"
+                                TextColor="#003C71" />
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="AutbankModel:DispositivoListarResponse">
+                                <StackLayout Padding="0">
+                                    <Grid Margin="0,15" RowDefinitions="Auto">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Column="0"
+                                            SemanticProperties.HeadingLevel="Level1"
+                                            Text="{Binding TipoDispositivo}"
+                                            TextColor="#003C71" />
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding NomeDispositivo}"
+                                            TextColor="#003C71"
+                                            VerticalOptions="End" />
+
+
+                                    </Grid>
+                                    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <!--  substitui o cinza padrão  -->
+                                                    <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <Border
+                    Grid.Row="2"
+                    Margin="20"
+                    Padding="20,0"
+                    Stroke="#10003C71"
+                    StrokeShape="RoundRectangle 5">
+                    <CollectionView
+                        EmptyView="Nenhum dispositivo encontrado!"
+                        ItemsSource="{Binding ExtractList}"
+                        SelectionChangedCommand="{Binding GoToExtractsPageCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        SelectionMode="Single">
+                        <CollectionView.Header>
+                            <Label
+                                FontSize="Large"
+                                Text="Últimas transações"
+                                TextColor="#003C71" />
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="GatewayModel:ConsultaExtratoConta24x7_v3Response">
+                                <StackLayout Padding="0">
+                                    <Grid Margin="0,15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Column="0"
+                                            SemanticProperties.HeadingLevel="Level1"
+                                            Text="{Binding GetNomeContraparte}"
+                                            TextColor="#003C71" />
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding GetValorLcto}"
+                                            TextColor="#003C71"
+                                            VerticalOptions="End" />
+                                    </Grid>
+                                    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <!--  substitui o cinza padrão  -->
+                                                    <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <Border
+                    Grid.Row="3"
+                    Margin="20"
+                    Padding="20,0"
+                    Stroke="#10003C71"
+                    StrokeShape="RoundRectangle 5">
+                    <CollectionView
+                        EmptyView="Nenhum agendamento encontrado!"
+                        ItemsSource="{Binding ScheduledList}"
+                        SelectionChangedCommand="{Binding GoToSchedulePageCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        SelectionMode="Single">
+                        <CollectionView.Header>
+                            <Label
+                                FontSize="Large"
+                                Text="Lançamentos futuros"
+                                TextColor="#003C71" />
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="GatewayModel:ConsultaAgendamentosContaResponse">
+                                <StackLayout Padding="0">
+                                    <Grid Margin="0,15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Column="0"
+                                            SemanticProperties.HeadingLevel="Level1"
+                                            Text="{Binding GetDescricao}"
+                                            TextColor="#003C71" />
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding GetValor}"
+                                            TextColor="#003C71"
+                                            VerticalOptions="End" />
+                                    </Grid>
+                                    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <!--  substitui o cinza padrão  -->
+                                                    <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <Border
+                    Grid.Row="4"
+                    Margin="20"
+                    Padding="20,0"
+                    Stroke="#10003C71"
+                    StrokeShape="RoundRectangle 5">
+                    <CollectionView
+                        EmptyView="Nenhum agendamento pix encontrado!"
+                        ItemsSource="{Binding PixscheduledList}"
+                        SelectionChangedCommand="{Binding GoToPixSchedulePageCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        SelectionMode="Single">
+                        <CollectionView.Header>
+                            <Label
+                                FontSize="Large"
+                                Text="Agendamentos Pix"
+                                TextColor="#003C71" />
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="AutbankModel:PagamentoPixAgendadosResponse">
+                                <StackLayout Padding="0">
+                                    <Grid Margin="0,15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Column="0"
+                                            SemanticProperties.HeadingLevel="Level1"
+                                            Text="{Binding NomeBeneficiario}"
+                                            TextColor="#003C71" />
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding ValorOperacao}"
+                                            TextColor="#003C71"
+                                            VerticalOptions="End" />
+                                    </Grid>
+                                    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <!--  substitui o cinza padrão  -->
+                                                    <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <Border
+                    Grid.Row="5"
+                    Margin="20"
+                    Padding="20,0"
+                    Stroke="#10003C71"
+                    StrokeShape="RoundRectangle 5">
+                    <CollectionView
+                        EmptyView="Nenhum investimento encontrado!"
+                        ItemsSource="{Binding InvestimentsList}"
+                        SelectionChangedCommand="{Binding GoToInvestimentsPageCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        SelectionMode="Single">
+                        <CollectionView.Header>
+                            <Label
+                                FontSize="Large"
+                                Text="Investimentos"
+                                TextColor="#003C71" />
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="GatewayModel:ListarValoresAgrupadosPorProdutoResponse">
+                                <StackLayout Padding="0">
+                                    <Grid Margin="0,15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Column="0"
+                                            SemanticProperties.HeadingLevel="Level1"
+                                            Text="{Binding GetProduto}"
+                                            TextColor="#003C71" />
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding GetValorAtualAgrupado}"
+                                            TextColor="#003C71"
+                                            VerticalOptions="End" />
+                                    </Grid>
+                                    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <!--  substitui o cinza padrão  -->
+                                                    <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <Border
+                    Grid.Row="6"
+                    Margin="20"
+                    Padding="20,0"
+                    Stroke="#10003C71"
+                    StrokeShape="RoundRectangle 5">
+                    <CollectionView
+                        EmptyView="Nenhum investimento encontrado!"
+                        ItemsSource="{Binding InvestimentsList}"
+                        SelectionChangedCommand="{Binding GoToInvestimentsPageCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                        SelectionMode="Single">
+                        <CollectionView.Header>
+                            <Label
+                                FontSize="Large"
+                                Text="Investimentos"
+                                TextColor="#003C71" />
+                        </CollectionView.Header>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="GatewayModel:ListarValoresAgrupadosPorProdutoResponse">
+                                <StackLayout Padding="0">
+                                    <Grid Margin="0,15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="3*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Grid.Column="0"
+                                            SemanticProperties.HeadingLevel="Level1"
+                                            Text="{Binding GetProduto}"
+                                            TextColor="#003C71" />
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            Text="{Binding GetValorAtualAgrupado}"
+                                            TextColor="#003C71"
+                                            VerticalOptions="End" />
+                                    </Grid>
+                                    <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <!--  substitui o cinza padrão  -->
+                                                    <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                    <Setter Property="Opacity" Value="1" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateManager.VisualStateGroups>
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <!--<StackLayout Grid.Row="3" Padding="20">
+                <CollectionView
+                    EmptyView="Nenhum dispositivo encontrado!"
+                    ItemsSource="{Binding ExtratoList}"
+                    SelectionChangedCommand="{Binding GoToExtractsPageCommand}"
+                    SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}"
+                    SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="transactionModel:ConsultaExtratoConta24x7_v3Response">
+                            <Border Padding="0" Stroke="Transparent">
+                                <Grid Margin="0,15" Padding="20,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="3*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label
+                                        Grid.Column="0"
+                                        SemanticProperties.HeadingLevel="Level1"
+                                        Text="{Binding GetNomeContraparte}"
+                                        TextColor="#003C71" />
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="{Binding GetValorLcto}"
+                                        TextColor="#003C71"
+                                        VerticalOptions="End" />
+                                </Grid>
+                -->
+                <!--  NEUTRALIZA COR DO ITEM SELECIONADO NA COLLECTION  -->
+                <!--
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="Transparent" />
+                                                <Setter Property="Opacity" Value="1" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Setters>
+                -->
+                <!--  substitui o cinza padrão  -->
+                <!--
+                                                <Setter Property="BackgroundColor" Value="#10003C71" />
+                                                <Setter Property="Opacity" Value="1" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>-->
+            </Grid>
+        </ScrollView>
+    </RefreshView>
+</Pages:BasePage>

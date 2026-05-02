@@ -1,0 +1,25 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- "banco" small text, right-aligned above "bank" -->
+  <text
+    x="338"
+    y="163"
+    font-family="'DejaVu Sans Condensed', 'Arial Narrow', 'Liberation Sans', Arial, sans-serif"
+    font-weight="bold"
+    font-size="22"
+    fill="#074D92"
+    text-anchor="end"
+    letter-spacing="1"
+  >banco</text>
+
+  <!-- "bank" main text -->
+  <text
+    x="62"
+    y="255"
+    font-family="'DejaVu Sans Condensed', 'Arial Narrow', 'Liberation Sans', Arial, sans-serif"
+    font-weight="bold"
+    font-size="110"
+    fill="#074D92"
+    text-anchor="start"
+    letter-spacing="-1"
+  >bank</text>
+</svg>

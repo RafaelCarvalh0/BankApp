@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.Pix.Key.PixKeyRegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    Title="Cadastrar chave pix"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="True">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="True" />
+    </Shell.BackButtonBehavior>
+
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Cadastro de chaves Pix"
+            VerticalOptions="Center" />
+    </VerticalStackLayout>
+</Pages:BasePage>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.Pix.PixKeyTabPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels.Pix;assembly=BankApp.Core"
+    Title="Minhas Chaves Pix"
+    x:DataType="vm:PixKeyTabViewModel">
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Tela de listagem chaves Pix!"
+            VerticalOptions="Center" />
+        <Button Command="{Binding GoToPixKeyScreenCommand}" Text="Navegar para tela de detalhes de chaves pix" />
+    </VerticalStackLayout>
+</Pages:BasePage>

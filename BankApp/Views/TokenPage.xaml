@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.TokenPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels;assembly=BankApp.Core"
+    Title=""
+    x:DataType="vm:TokenViewModel"
+    Shell.FlyoutBehavior="Disabled">
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Token screen!"
+            VerticalOptions="Center" />
+        <Button Command="{Binding GoToMainScreenCommand}" Text="Navegar tela principal com FlyoutMenu" />
+    </VerticalStackLayout>
+</Pages:BasePage>
+
+
+

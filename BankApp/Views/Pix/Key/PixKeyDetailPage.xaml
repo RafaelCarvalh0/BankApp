@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.Pix.Key.PixKeyDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels.Pix.Key;assembly=BankApp.Core"
+    Title="Chaves cadastradas"
+    x:DataType="vm:PixKeyDetailViewModel">
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Tela de detalhes da chave pix!"
+            VerticalOptions="Center" />
+        <Button Command="{Binding GoToPixKeyRegisterScreenCommand}" Text="Navegar para tela de cadastro chaves" />
+    </VerticalStackLayout>
+</Pages:BasePage>

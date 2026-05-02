@@ -1,0 +1,37 @@
+﻿################ VISANDO OBTER A RESPOSTA DIRETAMENTE DA API PARA O APP, FORAM CONSTATADOS ALGUNS ENDPOINTS COM RESPOSTA FORA DO PADRÃO ################
+## ENDPOINTS COM STATUS CODE INESPERADO ##
+
+
+## O MÉTODO NormalizeApiResponse() DENTRO DE BankApp.Core.Utils.Converters.Converter JÁ BUSCA TRATAR ESSES TIPOS DE RESPOSTA,
+CASO FALTAR MAIS ALGUM RESPONSE FORA DO NORMAL, INCLUIR COMO UMA NOVA LINHA DO CASE DESSE MÉTODO ## 
+
+
+############## [MEDIATOR] ##############
+protected/pi/pagamento/agendados
+
+Se não houver nenhum agendamento, o retorno é: {} e Status Code: 404
+Para este endpoint, o status code esperado é 200 ou 204
+
+
+
+
+
+############## [GATEWAY] ##############
+RendaFixa/ListarValoresAgrupadosPorProduto
+
+Se não houver nenhum investimento, o retorno é um objeto { mensagem: "valor" } e Status Code: 404
+Para este endpoint, o status code esperado é 200 ou 404 e o retorno deveria ser um array vazio []
+
+
+############## [GATEWAY] ##############
+gi/reivindicacao/lista
+
+Se não houver nenhuma reivindicação, o retorno é um objeto { description: "valor", model: "{\"erroDict\" : \"NOT_FOUND\"}" } e Status Code: 404
+Para este endpoint, o status code esperado é 200 ou 404 e o retorno deveria ser um array vazio []
+
+
+############## [GATEWAY] ##############
+gi/reivindicacao/concluir
+
+Se a reivindicação (claimId) não existir, o retorno é um objeto { description: "valor", model: "{"erroDict" : "REIVINDICACAO_NAO_ENCONTRADA"}" } e Status Code: 412 (Erros associados ao header)
+Para este endpoint, o status code esperado é 200 ou 404 e o retorno deveria ser um objeto vazio 

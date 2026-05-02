@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Pages:BasePage
+    x:Class="BankApp.Views.Pix.PixExtractTabPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Pages="clr-namespace:BankApp.Views.Base"
+    xmlns:vm="clr-namespace:BankApp.Core.ViewModels.Pix;assembly=BankApp.Core"
+    Title="Extrato Pix"
+    x:DataType="vm:PixExtractTabViewModel">
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="Tela principal do Pix!"
+            VerticalOptions="Center" />
+    </VerticalStackLayout>
+</Pages:BasePage>
